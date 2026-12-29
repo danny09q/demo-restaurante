@@ -54,5 +54,10 @@
   const e = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'Dueño', password: '9157' }) });
   const sesion = await e.json();
   try { localStorage.setItem('barra_token', sesion.token); localStorage.setItem('pv_usuario', 'Dueño'); } catch { /* sin almacenamiento */ }
+  // demostración: sin ayuda inicial y sin nada que pida usuario o contraseña
+  try { localStorage.setItem('pv_ayuda_' + (sesion.user ? sesion.user.id : 1), '1'); } catch { /* sin almacenamiento */ }
+  new MutationObserver(() => {
+    for (const b of document.querySelectorAll('button')) if (/^(Cambiar mi contraseña|Cambiar de usuario)$/.test(b.textContent.trim())) b.style.display = 'none';
+  }).observe(document.body, { childList: true, subtree: true });
   await carga(document.body.dataset.app);
 })().catch((e) => { console.error(e); document.getElementById('app').innerHTML = '<p style="color:#fff;font:16px system-ui;padding:24px;text-align:center">No se pudo abrir la demostración en este navegador. Prueba con Chrome actualizado.</p>'; });
